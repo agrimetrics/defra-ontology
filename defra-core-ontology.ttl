@@ -10,6 +10,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 
 <http://environment.data.gov.uk/ontology/core> a owl:Ontology ;
     dcterms:title "DEFRA Core Ontology"@en ;
@@ -40,6 +41,13 @@ defra-core:hasClassification a owl:ObjectProperty ;
     rdfs:label "has classification"@en ;
     rdfs:comment "Relates a resource to its classification, a resource can have multiple classifications."@en ;
     rdfs:range skos:Concept ;
+     .
+
+defra-core:standardError a owl:DatatypeProperty ;
+    rdfs:label "standard error"@en ;
+    rdfs:comment "The standard error of a quantity value. Used independently of qudt:standardUncertainty because the sample size of the original measurements is unknown and so the standard error cannot be converted to a standard deviation."@en ;
+    rdfs:domain qudt:QuantityValue ;
+    rdfs:range xsd:decimal 
      .
 
 # Identifiers

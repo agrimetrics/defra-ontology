@@ -137,7 +137,7 @@ defra-core:Applicability a owl:Class ;
 
 defra-core:ApplicabilityPeriod a owl:Class ;
     rdfs:subClassOf dcterms:PeriodOfTime ;
-    rdfs:label "Appicability Period"@en ;
+    rdfs:label "Applicability Period"@en ;
     rdfs:comment "The interval of time that the parent resource is applicable, defined by its start and end dates."@en ;
      .
 

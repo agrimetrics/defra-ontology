@@ -8,6 +8,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
@@ -41,6 +42,13 @@ defra-core:hasClassification a owl:ObjectProperty ;
     rdfs:label "has classification"@en ;
     rdfs:comment "Relates a resource to its classification, a resource can have multiple classifications."@en ;
     rdfs:range skos:Concept ;
+     .
+
+defra-core:numberOfItems a owl:DatatypeProperty ;
+    rdfs:label "number of items"@en ;
+    rdfs:comment "The number of items contained in a collection."@en ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf schema:numberOfItems ;
      .
 
 defra-core:standardError a owl:DatatypeProperty ;

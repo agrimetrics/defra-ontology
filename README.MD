@@ -10,7 +10,7 @@ The model is currently composed of two primary ontologies:
 
 And three ontologies which extend the primary ontologies to address domain specific components:
 - **Farming Ontology**: Contains specific domain knowledge regarding Sustainable Farming Incentive Schemes, Applcations, and Options.
-- **Nature Ontology**: COntains specific domain knowledge regarding Protected Sites.
+- **Nature Ontology**: Contains specific domain knowledge regarding Protected Sites.
 - **Water Ontology**: Contains specific domain knowledge regarding Water Bodies, Catchments, and related activities.
 
 ## Status

@@ -46,7 +46,7 @@ defra-core:hasClassification a owl:ObjectProperty ;
 
 defra-core:numberOfItems a owl:DatatypeProperty ;
     rdfs:label "number of items"@en ;
-    rdfs:comment "The number of items contained in a collection."@en ;
+    rdfs:comment "The number of items contained in a collection or a page."@en ;
     rdfs:range xsd:integer ;
     rdfs:subPropertyOf schema:numberOfItems ;
      .

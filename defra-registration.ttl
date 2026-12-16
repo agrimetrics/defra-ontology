@@ -1,0 +1,167 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix defra-core: <http://environment.data.gov.uk/ontology/core/> .
+@prefix defra-registration: <http://environment.data.gov.uk/ontology/registration/> .
+@prefix defra-regulation: <http://environment.data.gov.uk/ontology/regulation/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://environment.data.gov.uk/ontology/registration> a owl:Ontology ;
+    dcterms:title "DEFRA Registration Ontology"@en ;
+    dcterms:description "Registration reusable classes and properties for the 'Public Registers Online application'"@en ;
+    dcterms:creator "Department for Environment, Food and Rural Affairs"@en ;
+    dcterms:publisher "Department for Environment, Food and Rural Affairs"@en ;
+    dcterms:license <http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/> ;
+    dcterms:created "2026-07-01"^^xsd:date ;
+    owl:versionInfo "0.1.0" ;
+    rdfs:seeAlso <http://environment.data.gov.uk/catalog> .
+
+# OWL Classes
+defra-registration:Register a owl:Class ;
+    rdfs:subClassOf dcat:Dataset ;
+    rdfs:label "Register"@en ;
+    rdfs:comment "A Register is a collection of records relating to a specific activity. Each register represents a distinct dataset containing individual records such as permits or enforcement actions."@en .
+
+defra-registration:Registration a owl:Class ;
+    rdfs:subClassOf rdfs:Resource ;
+    rdfs:label "Registration"@en ;
+    rdfs:comment "A record."@en .
+
+# Object Properties
+defra-registration:register a owl:ObjectProperty ;
+    rdfs:label "register"@en ;
+    rdfs:comment "The Register associated with a Registration."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range defra-registration:Register .
+
+
+defra-registration:licenceStatus a owl:ObjectProperty ;
+    rdfs:label "licence status"@en ;
+    rdfs:comment "The status of the Permit."@en ;
+    rdfs:domain defra-regulation:Permit ;
+    rdfs:range skos:Concept .
+
+defra-registration:site a owl:ObjectProperty ;
+    rdfs:label "site"@en ;
+    rdfs:comment "The site associated with a Registration"@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range defra-core:Site .
+
+defra-registration:holder a owl:ObjectProperty ;
+    rdfs:label "holder"@en ;
+    rdfs:comment "The holder associated with a Registration"@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range defra-core:Party .
+
+# Datatype Properties
+defra-registration:eprReferenceNumber a owl:DatatypeProperty ;
+    rdfs:label "epr reference number"@en ;
+    rdfs:comment "Internal reference number for a registration, often relates to the official reference number but may for example omit a renewal number suffix."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:string .
+
+defra-registration:otherReferenceNumber a owl:DatatypeProperty ;
+    rdfs:label "other reference number"@en ;
+    rdfs:comment "Other reference number"@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:string .
+
+defra-registration:wasteManagementLicenceNumber a owl:DatatypeProperty ;
+    rdfs:label "waste management licence number"@en ;
+    rdfs:comment "The waste management number associated with the permit"@en ;
+    rdfs:domain defra-regulation:Permit ;
+    rdfs:range xsd:string .
+
+defra-registration:issueDate a owl:DatatypeProperty ;
+    rdfs:label "issue date"@en ;
+    rdfs:comment "The date on which a Registration was issued."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:transferDate a owl:DatatypeProperty ;
+    rdfs:label "transfer date"@en ;
+    rdfs:comment "The date on which a Registration is transferred to a different holder."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:targetDate a owl:DatatypeProperty ;
+    rdfs:label "target date"@en ;
+    rdfs:comment "The target date of the Registration"@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:determinationDate a owl:DatatypeProperty ;
+    rdfs:label "determination date"@en ;
+    rdfs:comment "The determination date of the Registration"@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:subsistenceDate a owl:DatatypeProperty ;
+    rdfs:label "subsistence date"@en ;
+    rdfs:comment "The subsistence date of the Registration"@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:modificationDate a owl:DatatypeProperty ;
+    rdfs:label "modification date"@en ;
+    rdfs:comment "The modification date of the Registration"@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:effectiveDate a owl:DatatypeProperty ;
+    rdfs:label "effective date"@en ;
+    rdfs:comment "The date from which a Registration is in effect."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:surrenderDate a owl:DatatypeProperty ;
+    rdfs:label "surrender date"@en ;
+    rdfs:comment "The surrender date of the Registration."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:revocationDate a owl:DatatypeProperty ;
+    rdfs:label "revocation date"@en ;
+    rdfs:comment "The revocation date of the Registration."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:suspensionDate a owl:DatatypeProperty ;
+    rdfs:label "suspension date"@en ;
+    rdfs:comment "The suspension date of the Registration."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:expiryDate a owl:DatatypeProperty ;
+    rdfs:label "expiry date"@en ;
+    rdfs:comment "The expiry date of the Registration."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:renewalDate a owl:DatatypeProperty ;
+    rdfs:label "renewal date"@en ;
+    rdfs:comment "The renewal date of the Registration."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:cancellationDate a owl:DatatypeProperty ;
+    rdfs:label "cancellation date"@en ;
+    rdfs:comment "The cancellation date of the Registration."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:amendmentDate a owl:DatatypeProperty ;
+    rdfs:label "amendment date"@en ;
+    rdfs:comment "The amendment date of the Registration."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:tradingName a owl:DatatypeProperty ;
+    rdfs:label "trading name"@en ;
+    rdfs:comment "The trading name of the Party."@en ;
+    rdfs:domain defra-core:Party ;
+    rdfs:range xsd:string .
+

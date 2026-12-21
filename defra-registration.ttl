@@ -30,6 +30,11 @@ defra-registration:Registration a owl:Class ;
     rdfs:label "Registration"@en ;
     rdfs:comment "A record."@en .
 
+defra-registration:RegistrationEntry a owl:Class ;
+    rdfs:subClassOf rdfs:Resource ;
+    rdfs:label "Registration Entry"@en ;
+    rdfs:comment "An entry on a registration"@en .
+
 # Object Properties
 defra-registration:register a owl:ObjectProperty ;
     rdfs:label "register"@en ;
@@ -61,6 +66,19 @@ defra-registration:sameRegistrationAs a owl:ObjectProperty ;
     rdfs:comment "Relates two Registration records that represent the same underlying Registration"@en ;
     rdfs:domain defra-registration:Registration ;
     rdfs:range defra-registration:Registration .
+
+defra-registration:registration a owl:ObjectProperty ;
+    rdfs:label "registration"@en ;
+    rdfs:comment "The registration that a registration entry belongs to."@en ;
+    rdfs:domain defra-registration:RegistrationEntry ;
+    rdfs:range defra-registration:Registration .
+
+defra-registration:registrationEntry a owl:ObjectProperty ;
+    rdfs:label "registration entry"@en ;
+    rdfs:comment "A registration entry associated with a registration."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range defra-registration:RegistrationEntry ;
+    owl:inverseOf defra-registration:registration .
 
 defra-registration:registrationTier a owl:ObjectProperty ;
     rdfs:label "registration tier"@en ;

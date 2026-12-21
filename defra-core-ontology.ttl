@@ -96,6 +96,12 @@ defra-core:Document a owl:Class ;
     rdfs:comment "An information resource such as a report, notice, permit document, assessment, certificate or correspondence."@en ;
     rdfs:subClassOf foaf:Document .
 
+defra-core:hasRelatedDocument a owl:ObjectProperty ;
+    rdfs:label "has related document"@en ;
+    rdfs:comment "Relates a resource to a Document about the resource"@en ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range defra-core:Document .
+
 defra-core:DocumentPart a owl:Class ;
     rdfs:subClassOf defra-core:Document ;
     rdfs:label "Document Part"@en ;

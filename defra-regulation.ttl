@@ -26,6 +26,11 @@ defra-regulation:Permit a owl:Class ;
     rdfs:label "Permit"@en ;
     rdfs:comment "A regulatory permission that authorises one or more regulated activities and may subject to conditions."@en .
 
+defra-regulation:Exemption a owl:Class ;
+    rdfs:subClassOf defra-registration:Registration ;
+    rdfs:label "Exemption"@en ;
+    rdfs:comment "A regulatory dispensation that relieves an entity from the requirement to obtain a Permit for one or more regulated activities, subject to any applicable criteria or conditions."@en .
+
 defra-regulation:PermitDocument a owl:Class ;
     rdfs:subClassOf defra-core:Document ;
     rdfs:label "Permit Document"@en ;

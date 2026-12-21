@@ -38,10 +38,10 @@ defra-registration:register a owl:ObjectProperty ;
     rdfs:range defra-registration:Register .
 
 
-defra-registration:licenceStatus a owl:ObjectProperty ;
-    rdfs:label "licence status"@en ;
-    rdfs:comment "The status of the Permit."@en ;
-    rdfs:domain defra-regulation:Permit ;
+defra-registration:registrationStatus a owl:ObjectProperty ;
+    rdfs:label "registration status"@en ;
+    rdfs:comment "The status of the registration."@en ;
+    rdfs:domain defra-registration:Registration ;
     rdfs:range skos:Concept .
 
 defra-registration:site a owl:ObjectProperty ;
@@ -62,13 +62,23 @@ defra-registration:sameRegistrationAs a owl:ObjectProperty ;
     rdfs:domain defra-registration:Registration ;
     rdfs:range defra-registration:Registration .
 
-# Datatype Properties
-defra-registration:eprReferenceNumber a owl:DatatypeProperty ;
-    rdfs:label "epr reference number"@en ;
-    rdfs:comment "Internal reference number for a registration, often relates to the official reference number but may for example omit a renewal number suffix."@en ;
-    rdfs:domain defra-registration:Registration ;
-    rdfs:range xsd:string .
+defra-registration:registrationTier a owl:ObjectProperty ;
+    rdfs:label "registration tier"@en ;
+    rdfs:comment "The registration tier determining the types of waste-related activities that the Party is permitted to undertake. Registration is classified as either Upper Tier or Lower Tier, according to the nature of the activities undertaken and the type and origin of the waste handled."@en ;
+    rdfs:domain [
+        a owl:Class ;
+        owl:intersectionOf (
+            defra-registration:Registration
+            [
+                a owl:Restriction ;
+                owl:onProperty defra-registration:register ;
+                owl:hasValue <http://environment.data.gov.uk/public-register/waste-carriers-brokers>
+            ]
+        )
+    ] ;
+    rdfs:range skos:Concept .
 
+# Datatype Properties
 defra-registration:otherReferenceNumber a owl:DatatypeProperty ;
     rdfs:label "other reference number"@en ;
     rdfs:comment "Other reference number"@en ;
@@ -111,6 +121,12 @@ defra-registration:determinationDate a owl:DatatypeProperty ;
     rdfs:domain defra-registration:Registration ;
     rdfs:range xsd:date .
 
+defra-registration:decisionDate a owl:DatatypeProperty ;
+    rdfs:label "decision date"@en ;
+    rdfs:comment "The decision date of the Registration"@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
 defra-registration:subsistenceDate a owl:DatatypeProperty ;
     rdfs:label "subsistence date"@en ;
     rdfs:comment "The subsistence date of the Registration"@en ;
@@ -123,9 +139,15 @@ defra-registration:modificationDate a owl:DatatypeProperty ;
     rdfs:domain defra-registration:Registration ;
     rdfs:range xsd:date .
 
-defra-registration:effectiveDate a owl:DatatypeProperty ;
-    rdfs:label "effective date"@en ;
+defra-registration:effectiveFromDate a owl:DatatypeProperty ;
+    rdfs:label "effective from date"@en ;
     rdfs:comment "The date from which a Registration is in effect."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:effectiveToDate a owl:DatatypeProperty ;
+    rdfs:label "effective to date"@en ;
+    rdfs:comment "The date on which a Registration ceased to be in effect."@en ;
     rdfs:domain defra-registration:Registration ;
     rdfs:range xsd:date .
 
@@ -168,6 +190,24 @@ defra-registration:cancellationDate a owl:DatatypeProperty ;
 defra-registration:amendmentDate a owl:DatatypeProperty ;
     rdfs:label "amendment date"@en ;
     rdfs:comment "The amendment date of the Registration."@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:registrationDate a owl:DatatypeProperty ;
+    rdfs:label "registration date"@en ;
+    rdfs:comment "A generic date associated with a registration"@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:dulyMadeDate a owl:DatatypeProperty ;
+    rdfs:label "duly made date"@en ;
+    rdfs:comment "The duly made date of a registration"@en ;
+    rdfs:domain defra-registration:Registration ;
+    rdfs:range xsd:date .
+
+defra-registration:replacedDate a owl:DatatypeProperty ;
+    rdfs:label "replaced date"@en ;
+    rdfs:comment "The date on which a Registration was replaced"@en ;
     rdfs:domain defra-registration:Registration ;
     rdfs:range xsd:date .
 

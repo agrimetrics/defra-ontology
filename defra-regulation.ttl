@@ -1,7 +1,8 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix defra-core: <http://environment.data.gov.uk/ontology/core/> .
-@prefix defra-reg: <http://environment.data.gov.uk/ontology/regulation/> .
+@prefix defra-regulation: <http://environment.data.gov.uk/ontology/regulation/> .
+@prefix defra-registration: <http://environment.data.gov.uk/ontology/registration/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -18,214 +19,220 @@
     dcterms:license <http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/> ;
     dcterms:created "2026-07-01"^^xsd:date ;
     owl:versionInfo "0.1.0" ;
-    rdfs:seeAlso <http://environment.data.gov.uk/catalog> ;
-     .
+    rdfs:seeAlso <http://environment.data.gov.uk/catalog> .
 
-defra-reg:Permit a owl:Class ;
-    rdfs:subClassOf dcat:Resource ;
+defra-regulation:Permit a owl:Class ;
+    rdfs:subClassOf defra-registration:Registration ;
     rdfs:label "Permit"@en ;
     rdfs:comment "A regulatory permission that authorises one or more regulated activities and may subject to conditions."@en .
 
-defra-reg:PermitDocument a owl:Class ;
+defra-regulation:Exemption a owl:Class ;
+    rdfs:subClassOf defra-registration:Registration ;
+    rdfs:label "Exemption"@en ;
+    rdfs:comment "A regulatory dispensation that relieves an entity from the requirement to obtain a Permit for one or more regulated activities, subject to any applicable criteria or conditions."@en .
+
+defra-regulation:PermitDocument a owl:Class ;
     rdfs:subClassOf defra-core:Document ;
     rdfs:label "Permit Document"@en ;
     rdfs:comment "A document that records, issues, varies or describes a permit."@en .
 
-defra-reg:Condition a owl:Class ;
+defra-regulation:Condition a owl:Class ;
     rdfs:label "Condition"@en ;
     rdfs:comment "A condition is allocated to a permit which qualifies the discharge with a specific constraint."@en ;
      .
 
-defra-reg:Limit a owl:Class ;
+defra-regulation:Limit a owl:Class ;
     rdfs:subClassOf qudt:Quantity ;
     rdfs:label "Limit"@en ;
     rdfs:comment "A permitted range for a regulated property, expressed as an optional upper and/or lower bound quantity value. Intended to grow to handle rolling averages and nth percentile calculations."@en ;
      .
 
-defra-reg:ProposedLimit a owl:Class ;
-    rdfs:subClassOf defra-reg:Limit ;
+defra-regulation:ProposedLimit a owl:Class ;
+    rdfs:subClassOf defra-regulation:Limit ;
     rdfs:label "Proposed Limit"@en ;
     rdfs:comment "A limit proposed by an improvement action that is not yet in force. Once the action matures it is expected to become a condition limit on the target permit."@en ;
      .
 
-defra-reg:CarriedOverLimit a owl:Class ;
-    rdfs:subClassOf defra-reg:ProposedLimit ;
+defra-regulation:CarriedOverLimit a owl:Class ;
+    rdfs:subClassOf defra-regulation:ProposedLimit ;
     rdfs:label "Carried-Over Limit"@en ;
     rdfs:comment "A proposed limit that carries an existing permit condition forward unchanged (a continuance), rather than introducing a new bound."@en ;
      .
 
-defra-reg:ConditionBreach a owl:Class ;
+defra-regulation:ConditionBreach a owl:Class ;
     rdfs:label "Condition Breach"@en ;
     rdfs:comment "A condition breach is allocated to a permit where limits set forth in conditions have been breached. A condition breach has an Applicability, a Condition breached, and has an evidenced set of Observations which resulted in the breach."@en ;
      .
 
-defra-reg:LimitBreach a owl:Class ;
-    rdfs:subClassOf defra-reg:ConditionBreach ;
+defra-regulation:LimitBreach a owl:Class ;
+    rdfs:subClassOf defra-regulation:ConditionBreach ;
     rdfs:label "Limit Breach"@en ;
     rdfs:comment "A limit breach is allocated to a permit where limits set forth in conditions have been breached. A limit breach has an Applicability, a Limit breached, and has an evidenced set of Observations which resulted in the breach."@en ;
      .
 
-defra-reg:ExceedanceBreach a owl:Class ;
-    rdfs:subClassOf defra-reg:LimitBreach ;
+defra-regulation:ExceedanceBreach a owl:Class ;
+    rdfs:subClassOf defra-regulation:LimitBreach ;
     rdfs:label "Exceedance Breach"@en ;
     rdfs:comment "A condition breach where an observed value exceeded the condition's upper bound."@en ;
      .
 
-defra-reg:ShortfallBreach a owl:Class ;
-    rdfs:subClassOf defra-reg:LimitBreach ;
+defra-regulation:ShortfallBreach a owl:Class ;
+    rdfs:subClassOf defra-regulation:LimitBreach ;
     rdfs:label "Shortfall Breach"@en ;
     rdfs:comment "A condition breach where an observed value fell below the condition's lower bound."@en ;
      .
 
-defra-reg:Driver a owl:Class ;
+defra-regulation:Driver a owl:Class ;
     rdfs:label "Driver"@en ;
     rdfs:comment "To be defined."@en ;
      .
 
-defra-reg:Action a owl:Class ;
+defra-regulation:Action a owl:Class ;
     rdfs:label "Action"@en ;
     rdfs:comment "An improvement action carried out to address one or more drivers, located at a site, and which may propose new limits for a target permit. Has a completion date after which its proposed limits are expected to take effect."@en ;
      .
 
-defra-reg:DischargePoint a owl:Class ;
+defra-regulation:DischargePoint a owl:Class ;
     rdfs:label "Discharge Point"@en ;
     rdfs:comment "A point at which a discharge enters, or is authorised to enter, the environment."@en ;
     rdfs:subClassOf defra-core:Site .
 
 # Object Properties
 
-defra-reg:documentsPermit a owl:ObjectProperty ;
+defra-regulation:documentsPermit a owl:ObjectProperty ;
     rdfs:subPropertyOf foaf:primaryTopic ;
     rdfs:label "document permit"@en ;
-    rdfs:domain defra-reg:PermitDocument ;
-    rdfs:range defra-reg:Permit ;
+    rdfs:domain defra-regulation:PermitDocument ;
+    rdfs:range defra-regulation:Permit ;
      .
 
-defra-reg:hasCondition a owl:ObjectProperty ;
+defra-regulation:hasCondition a owl:ObjectProperty ;
     rdfs:subPropertyOf dcterms:relation ;
     rdfs:label "has condition"@en ;
-    rdfs:domain defra-reg:Permit ;
-    rdfs:range defra-reg:Condition ;
+    rdfs:domain defra-regulation:Permit ;
+    rdfs:range defra-regulation:Condition ;
      .
 
-defra-reg:action a owl:ObjectProperty ;
+defra-regulation:action a owl:ObjectProperty ;
     rdfs:label "action"@en ;
-    rdfs:domain defra-reg:Driver ;
-    rdfs:range defra-reg:Action ;
-    owl:inverseOf defra-reg:driver ;
+    rdfs:domain defra-regulation:Driver ;
+    rdfs:range defra-regulation:Action ;
+    owl:inverseOf defra-regulation:driver ;
      .
 
-defra-reg:driver a owl:ObjectProperty ;
+defra-regulation:driver a owl:ObjectProperty ;
     rdfs:label "driver"@en ;
-    rdfs:domain defra-reg:Action ;
-    rdfs:range defra-reg:Driver ;
-    owl:inverseOf defra-reg:action ;
+    rdfs:domain defra-regulation:Action ;
+    rdfs:range defra-regulation:Driver ;
+    owl:inverseOf defra-regulation:action ;
      .
 
-defra-reg:permitHolder a owl:ObjectProperty ;
+defra-regulation:permitHolder a owl:ObjectProperty ;
+    rdfs:subPropertyOf defra-registration:holder;
     rdfs:label "permit holder"@en ;
-    rdfs:domain defra-reg:Permit ;
+    rdfs:domain defra-regulation:Permit ;
     rdfs:range defra-core:Party ;
      .
 
-defra-reg:permitSite a owl:ObjectProperty ;
+defra-regulation:permitSite a owl:ObjectProperty ;
+    rdfs:subPropertyOf defra-registration:site;
     rdfs:label "permit for site"@en ;
-    rdfs:domain defra-reg:Permit ;
+    rdfs:domain defra-regulation:Permit ;
     rdfs:range defra-core:Site ;
      .
 
-defra-reg:actionOwner a owl:ObjectProperty ;
+defra-regulation:actionOwner a owl:ObjectProperty ;
     rdfs:label "action owner"@en ;
-    rdfs:domain defra-reg:Action ;
+    rdfs:domain defra-regulation:Action ;
     rdfs:range defra-core:Party ;
      .
 
-defra-reg:actionSite a owl:ObjectProperty ;
+defra-regulation:actionSite a owl:ObjectProperty ;
     rdfs:label "action site"@en ;
     rdfs:comment "The site at which an improvement action is delivered."@en ;
-    rdfs:domain defra-reg:Action ;
+    rdfs:domain defra-regulation:Action ;
     rdfs:range defra-core:Site ;
      .
 
-defra-reg:targetPermit a owl:ObjectProperty ;
+defra-regulation:targetPermit a owl:ObjectProperty ;
     rdfs:subPropertyOf dcterms:relation ;
     rdfs:label "target permit"@en ;
     rdfs:comment "The permit that an improvement action proposes to change."@en ;
-    rdfs:domain defra-reg:Action ;
-    rdfs:range defra-reg:Permit ;
+    rdfs:domain defra-regulation:Action ;
+    rdfs:range defra-regulation:Permit ;
      .
 
-defra-reg:proposesLimit a owl:ObjectProperty ;
+defra-regulation:proposesLimit a owl:ObjectProperty ;
     rdfs:label "proposes limit"@en ;
     rdfs:comment "A new limit that this improvement action proposes for its target permit; not yet in force."@en ;
-    rdfs:domain defra-reg:Action ;
-    rdfs:range defra-reg:ProposedLimit ;
+    rdfs:domain defra-regulation:Action ;
+    rdfs:range defra-regulation:ProposedLimit ;
      .
 
-defra-reg:continuesCondition a owl:ObjectProperty ;
+defra-regulation:continuesCondition a owl:ObjectProperty ;
     rdfs:subPropertyOf dcterms:relation ;
     rdfs:label "continues condition"@en ;
     rdfs:comment "The in-force condition that this proposed limit carries forward unchanged."@en ;
-    rdfs:domain defra-reg:ProposedLimit ;
-    rdfs:range defra-reg:Condition ;
+    rdfs:domain defra-regulation:ProposedLimit ;
+    rdfs:range defra-regulation:Condition ;
      .
 
-defra-reg:hasLimit a owl:ObjectProperty ;
+defra-regulation:hasLimit a owl:ObjectProperty ;
     rdfs:label "has limit"@en ;
-    rdfs:domain defra-reg:Condition ;
-    rdfs:range defra-reg:Limit ;
+    rdfs:domain defra-regulation:Condition ;
+    rdfs:range defra-regulation:Limit ;
      .
 
-defra-reg:regulatedProperty a owl:ObjectProperty ;
+defra-regulation:regulatedProperty a owl:ObjectProperty ;
     rdfs:label "regulated property"@en ;
     rdfs:comment "The observable property (substance, parameter) that this condition or limit places a bound on."@en ;
-    rdfs:domain [ a owl:Class ; owl:unionOf (defra-reg:Condition defra-reg:Limit) ] ;
+    rdfs:domain [ a owl:Class ; owl:unionOf (defra-regulation:Condition defra-regulation:Limit) ] ;
     rdfs:range sosa:ObservableProperty ;
      .
 
-defra-reg:upperBound a owl:ObjectProperty ;
+defra-regulation:upperBound a owl:ObjectProperty ;
     rdfs:label "upper bound"@en ;
     rdfs:comment "The maximum permitted quantity value for a limit."@en ;
-    rdfs:domain defra-reg:Limit ;
+    rdfs:domain defra-regulation:Limit ;
     rdfs:range qudt:QuantityValue ;
      .
 
-defra-reg:lowerBound a owl:ObjectProperty ;
+defra-regulation:lowerBound a owl:ObjectProperty ;
     rdfs:label "lower bound"@en ;
     rdfs:comment "The minimum permitted quantity value for a limit."@en ;
-    rdfs:domain defra-reg:Limit ;
+    rdfs:domain defra-regulation:Limit ;
     rdfs:range qudt:QuantityValue ;
      .
 
-defra-reg:evidencedByObservation a owl:ObjectProperty ;
+defra-regulation:evidencedByObservation a owl:ObjectProperty ;
     rdfs:subPropertyOf prov:wasDerivedFrom ;
     rdfs:label "evidencing observations"@en ;
     rdfs:comment "Relates a condition breach to a (set of) observation(s) that provides evidence for the breach."@en ;
-    rdfs:domain defra-reg:ConditionBreach ;
+    rdfs:domain defra-regulation:ConditionBreach ;
     rdfs:range sosa:Observation ;
      .
 
-defra-reg:breachesCondition a owl:ObjectProperty ;
+defra-regulation:breachesCondition a owl:ObjectProperty ;
     rdfs:subPropertyOf dcterms:relation ;
     rdfs:label "breaches condition"@en ;
     rdfs:comment "Relates a condition breach to the permit condition that has been breached."@en ;
-    rdfs:domain defra-reg:ConditionBreach ;
-    rdfs:range defra-reg:Condition ;
+    rdfs:domain defra-regulation:ConditionBreach ;
+    rdfs:range defra-regulation:Condition ;
      .
 
-defra-reg:breachesLimit a owl:ObjectProperty ;
+defra-regulation:breachesLimit a owl:ObjectProperty ;
     rdfs:subPropertyOf dcterms:relation ;
     rdfs:label "breaches limit"@en ;
     rdfs:comment "Relates a limit breach to the permit condition limit that has been breached."@en ;
-    rdfs:domain defra-reg:LimitBreach ;
-    rdfs:range defra-reg:Limit ;
+    rdfs:domain defra-regulation:LimitBreach ;
+    rdfs:range defra-regulation:Limit ;
      .
 
 # Datatype Properties
 
-defra-reg:limitStatement a owl:DatatypeProperty ;
+defra-regulation:limitStatement a owl:DatatypeProperty ;
     rdfs:label "limit statement"@en ;
     rdfs:comment "A verbatim natural-language statement of a limit that has not been formalised into structured upper/lower bounds and requires human interpretation. Used to capture source text that cannot be parsed deterministically, in place of (or alongside) a quantity-value bound."@en ;
-    rdfs:domain defra-reg:Limit ;
+    rdfs:domain defra-regulation:Limit ;
     rdfs:range xsd:string ;
      .
